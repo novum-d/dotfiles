@@ -99,13 +99,13 @@ in
     brews = [
       "mas"
       "ollama"
-      "syncthing"
     ];
     casks = [
       "anki"
       "clipy"
       "codex-app"
       "discord"
+      "figma"
       "font-hack-nerd-font"
       "ghostty"
       "google-chrome"
@@ -114,19 +114,14 @@ in
       "obsidian"
       "slack"
       "microsoft-teams"
+      "thorium"
       "zed"
     ];
   };
 
   # Homebrewで導入した常駐サービスと定期同期処理をユーザー権限で動かす。
   launchd.user.agents = {
-    # ファイル同期とローカルLLMサーバーは、ログイン後に常駐させる。
-    syncthing = mkKeepAliveAgent [
-      "/opt/homebrew/bin/syncthing"
-      "serve"
-      "--no-browser"
-    ];
-
+    # ローカルLLMサーバーをログイン後に常駐させる。
     ollama = mkKeepAliveAgent [
       "/opt/homebrew/bin/ollama"
       "serve"

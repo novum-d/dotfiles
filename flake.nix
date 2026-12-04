@@ -99,7 +99,7 @@
 
       # 公開して問題ない共通値だけをconfig/default.nixから読み込む。
       localConfig = import ./config;
-      inherit (localConfig) codexModels syncthing username;
+      inherit (localConfig) codexModels username;
 
       # 全Home Manager構成へ渡す値を一箇所に集約し、環境差だけを引数にする。
       mkHomeManagerExtraArgs =
@@ -116,7 +116,6 @@
             herdr
             isNixOnDroid
             isWsl
-            syncthing
             ;
         };
 

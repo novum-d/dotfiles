@@ -37,7 +37,7 @@ flake.nix
 - 重複する生成処理は `lib` のPure Nix関数へ抽出する。
 - 秘密情報とGit identityはリポジトリ外のローカル設定へ分離する。
 
-ユーザー名、Codexの既定モデル、Syncthingの公開識別子は [`config/default.nix`](config/default.nix) で一元管理し、Flake評価時に各ホストへ渡します。このファイルには秘密情報を保存しません。
+ユーザー名とCodexの既定モデルは [`config/default.nix`](config/default.nix) で一元管理し、Flake評価時に各ホストへ渡します。このファイルには秘密情報を保存しません。
 
 ## セットアップ
 

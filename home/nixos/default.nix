@@ -3,7 +3,6 @@
   config,
   lib,
   pkgs,
-  syncthing,
   unstable,
   guiPkgs,
   isWsl,
@@ -113,12 +112,6 @@ in
   # デスクトップエントリーとアプリ設定をXDG準拠の場所へ生成する。
   xdg.enable = true;
 
-  # Obsidianリポジトリで同期対象外にするファイルを共通定義から配置する。
-  home.file."repos/obsidian/.stignore" = {
-    force = true;
-    source = ../base/programs/syncthing/obsidian.stignore;
-  };
-
   # 生成したラッパー経由でAndroid Studioをアプリ一覧から起動できるようにする。
   xdg.desktopEntries."android-studio" = {
     name = "Android Studio";
@@ -130,26 +123,6 @@ in
       "Development"
       "IDE"
     ];
-  };
-
-  # ObsidianリポジトリをPixelと同期し、削除済みファイルを14日間保持する。
-  services.syncthing = {
-    enable = true;
-
-    settings.folders."${syncthing.obsidianFolderId}" = {
-      label = "obsidian";
-      path = "${config.home.homeDirectory}/repos/obsidian";
-      devices = [ "pixel7pro" ];
-      versioning = {
-        type = "trashcan";
-
-        params = {
-          cleanoutDays = "14";
-        };
-      };
-    };
-
-    settings.devices."pixel7pro".id = syncthing.pixel7proDeviceId;
   };
 
   # GUIアプリはunstable側のパッケージセットから取得する。
