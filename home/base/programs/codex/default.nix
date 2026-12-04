@@ -70,6 +70,7 @@ let
     "TvApp"
     "android-platform-research"
     "base"
+    "cordova-native-gradle-workspace"
     "droid-mcp"
     "dotfiles"
     "nfc-batch-verify"
@@ -275,6 +276,12 @@ in
       # Nixで更新を一元管理しているため、CLI自身の更新通知を止める。
       check_for_update_on_startup = false;
       features.context_management.experimental_mode = true;
+      # ローカルメモリの生成と、以後のセッションでの参照を有効にする。
+      features.memories = true;
+      memories = {
+        generate_memories = true;
+        use_memories = true;
+      };
       mcp_servers.openaiDeveloperDocs.url = "https://developers.openai.com/mcp";
       model = primaryModel;
       model_reasoning_effort = primaryReasoningEffort;
