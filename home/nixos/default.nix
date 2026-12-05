@@ -54,10 +54,11 @@ in
   ];
 
   home = {
-    # 日本語入力とAndroid StudioはNixOS系環境にだけ導入する。
+    # 日本語入力とGUIアプリはNixOS系環境にだけ導入する。
     packages = with pkgs; [
       fcitx5WithMozc
       gcc
+      guiPkgs.foliate
       studio
     ];
 

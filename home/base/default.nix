@@ -99,6 +99,7 @@
         # バージョンを優先したいツール
         unstable.gh
         unstable.terraform
+        slack
       ])
       # Wayland/X11のクリップボードCLIはLinuxでだけ評価する。
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
