@@ -18,19 +18,19 @@ let
 
   # nixpkgs-unstableがCodexの更新へ追いつくまでは、公式のビルド済みpackage archiveを使う。
   # archiveにはCodex本体、code-mode host、rg、Linux向けbwrapなどが含まれる。
-  codexMinimumVersion = "0.163.0";
+  codexMinimumVersion = "0.177.0";
   codexReleases = {
     "aarch64-darwin" = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-sDRPwuQfFeAHEUflhpAIBHuP9L8sSoiXl107rj8QOzQ=";
+      hash = "sha256-aztGG7XyLtQEkbJf8gxbRse51R145T8BjvzyNc3Bk6E=";
     };
     "aarch64-linux" = {
       target = "aarch64-unknown-linux-musl";
-      hash = "sha256-nY7PLRnT4YSHeYOQLWyF3kiziI3LcsOCqKDJdYRZJ/s=";
+      hash = "sha256-RwFXgABD1h7bf0EaAGFDrAlQyLw8riIE5yffjltl3u0=";
     };
     "x86_64-linux" = {
       target = "x86_64-unknown-linux-musl";
-      hash = "sha256-WCZGxr8FYesN5UD3/IW5EhsAkagmvG6Wgwt/FyISIYI=";
+      hash = "sha256-e/jiT840rEYbS0/rmQMIMe0IPuOcOjJvqt9Xt17vrhQ=";
     };
   };
   codexRelease =
@@ -275,7 +275,6 @@ in
       approvals_reviewer = "auto_review";
       # Nixで更新を一元管理しているため、CLI自身の更新通知を止める。
       check_for_update_on_startup = false;
-      features.context_management.experimental_mode = true;
       # ローカルメモリの生成と、以後のセッションでの参照を有効にする。
       features.memories = true;
       memories = {

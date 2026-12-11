@@ -98,7 +98,7 @@ Codexの既定sandboxは `workspace-write` を維持し、Home Managerのhome di
 - 利用枠のリセットは、会話中にユーザーがその使用を明示的に依頼し、かつ現在の利用枠の残りが10%以下と確認できた場合だけ許可する。この設定変更の依頼をリセット消費の依頼として扱わず、自動では使用しない。アプリの「アシスタントにリセットの使用を許可」はユーザーが設定画面で有効にする。
 - Codex CLIは起動時に `~/repos` 配下のGitリポジトリルートを信頼する。新しいリポジトリを固定の信頼一覧へ追加する必要はない。`~/repos` 外は自動信頼しない。
 - CLI以外のCodexクライアントでも信頼を許可する場合は、`home/base/programs/codex/default.nix` の `trustedRepositoryNames` に対象を追加する。
-- CodexとHerdrロールの既定モデルは `config/default.nix` の `codexModels` を正本とし、`gpt-6.1-sol`、reasoning effortは `high` とする。
+- CodexとHerdrロールの既定モデルは `config/default.nix` の `codexModels` を正本とし、`gpt-6.2-astra`、reasoning effortは `high` とする。
 - 利用可能モデル一覧に既定モデルがない場合だけ `gpt-5.5`、`high` へフォールバックする。
 - モデル一覧を取得できない場合は、ネットワーク障害などをモデル未提供と誤認せず、既定モデルで起動を試みる。
 - モデルとreasoning effortはランチャー側で選択し、ユーザーから明示的に確認を求められない限り、Herdrロールの開始報告では言及・比較しない。確認を求められた場合は、ランチャーが設定する `CODEX_CONFIGURED_MODEL` と `CODEX_CONFIGURED_REASONING_EFFORT`、または現在のスレッドの `model` と `reasoning_effort` メタデータを使用する。ベース指示の「GPT-5ベース」のようなモデルファミリー表記だけで設定不一致と判断しない。
